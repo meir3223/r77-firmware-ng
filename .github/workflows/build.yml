@@ -1,0 +1,49 @@
+name: Build RetroN 77 Firmware
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install build prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential git curl xz-utils lzma \
+            autoconf automake libtool pkg-config \
+            device-tree-compiler mtools fdisk cpio \
+            u-boot-tools python3 bc bison flex
+
+      - name: Build firmware (uImage and sdcard.img)
+        run: |
+          chmod +x build.sh
+          ./build.sh
+
+      - name: Verify SDL2 paddle fix and Stella binary
+        run: |
+          grep -n "absinfo.flat = 0;" lib/sdl2/sdl2/src/joystick/linux/SDL_sysjoystick.c
+          ! readelf -d out/rootfs/usr/bin/stella | grep -q libstdc++
+          MAX_GLIBC=$(readelf -sW out/rootfs/usr/bin/stella | grep -oE 'GLIBC_2\.[0-9]+' | sort -uV | tail -1)
+          echo "Max GLIBC symbol: $MAX_GLIBC"
+          ls -lh out/uImage out/sdcard.img
+          sha256sum out/uImage out/sdcard.img > out/SHA256SUMS.txt
+          cat out/SHA256SUMS.txt
+
+      - name: Upload firmware artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: r77-firmware-7.0-paddle-fixed
+          path: |
+            out/uImage
+            out/sdcard.img
+            out/SHA256SUMS.txt
+          retention-days: 30
