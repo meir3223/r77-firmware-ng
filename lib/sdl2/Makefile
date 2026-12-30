@@ -3,6 +3,7 @@ SDL2_WORKDIR=$(WORKDIR_BASE)/sdl2
 SDL2_MAKEFILE=$(SDL2_WORKDIR)/Makefile
 
 lib/sdl2/compile:
+	@if git -C lib/sdl2/sdl2 apply --check ../paddle-deadzone-fix.patch 2>/dev/null; then git -C lib/sdl2/sdl2 apply ../paddle-deadzone-fix.patch; elif git -C lib/sdl2/sdl2 apply --reverse --check ../paddle-deadzone-fix.patch 2>/dev/null; then true; else echo "SDL2 paddle deadzone fix patch does not apply cleanly" >&2; exit 1; fi
 	-mkdir -p $(SDL2_WORKDIR)
 ifeq (,$(wildcard $(SDL2_MAKEFILE)))
 	cd $(SDL2_WORKDIR) && $(SDL2_DIR)/configure \

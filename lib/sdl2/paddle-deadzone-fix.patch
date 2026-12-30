@@ -1,0 +1,22 @@
+diff --git a/src/joystick/linux/SDL_sysjoystick.c b/src/joystick/linux/SDL_sysjoystick.c
+index 6cbf25f05..a1c4b6e2d 100644
+--- a/src/joystick/linux/SDL_sysjoystick.c
++++ b/src/joystick/linux/SDL_sysjoystick.c
+@@ -580,7 +580,7 @@ ConfigJoystick(SDL_Joystick * joystick, int fd)
+                 if (ioctl(fd, EVIOCGABS(i), &absinfo) < 0) {
+                     continue;
+                 }
+-                absinfo.flat = absinfo.minimum + (absinfo.maximum - absinfo.minimum) / 100;
++                absinfo.flat = 0;
+                 ioctl(fd, EVIOCSABS(i), &absinfo);
+ #ifdef DEBUG_INPUT_EVENTS
+                 printf("Joystick has absolute axis: 0x%.2x\n", i);
+@@ -615,7 +615,7 @@ ConfigJoystick(SDL_Joystick * joystick, int fd)
+                 if (ioctl(fd, EVIOCGABS(i), &absinfo) < 0) {
+                     continue;
+                 }
+-                absinfo.flat = absinfo.minimum + (absinfo.maximum - absinfo.minimum) / 100;
++                absinfo.flat = 0;
+                 ioctl(fd, EVIOCSABS(i), &absinfo);
+ #ifdef DEBUG_INPUT_EVENTS
+                 printf("Joystick has hat %d\n", (i - ABS_HAT0X) / 2);
