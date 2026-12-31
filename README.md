@@ -1,9 +1,13 @@
 # RetroN 77 HD firmware
 
+This is a fork of [lroby74](https://github.com/lroby74)'s [`r77-firmware-ng`](https://github.com/lroby74/r77-firmware-ng) fork (which itself is a fork of [DirtyHairy's `r77-firmware-ng`](https://github.com/DirtyHairy/r77-firmware-ng), originally based on Stella 6.6), adding the **v7.0.1** fix for the RetroN 77 native DB9 paddle bug introduced in 6.6.0.
+
+**Update (v7.0.1): fixed the RetroN 77 native paddle midpoint stop / jump bug introduced in 6.6.0.** Both original Atari 2600 paddles and the Hyperkin Ranger now track smoothly across the full screen without stalling near the middle and jumping to the right edge (`lib/sdl2/paddle-deadzone-fix.patch`, setting `absinfo.flat = 0;` in `SDL_sysjoystick.c`). Recommended paddle settings in **Options → Advanced Settings → Input → Devices & Ports**: **Sensitivity `146%`** and **Dejitter `2 / 2`** for original Atari paddles (or **`0 / 0`** for the Hyperkin Ranger).
+
 A firmware image for the Hyperkin RetroN 77 built around **Stella 7.0**, with a
 set of console-side additions that are not available anywhere else: a live
 overclock/underclock menu, an on-screen SoC temperature readout, a self-expanding
-SD card image, and three real emulation bugs fixed. **Update (v7.0.1): fixed the RetroN 77 native paddle midpoint stop / jump bug introduced in 6.6.0.** Both original Atari 2600 paddles and the Hyperkin Ranger now track smoothly across the full screen without stalling near the middle and jumping to the right edge (`lib/sdl2/paddle-deadzone-fix.patch`, setting `absinfo.flat = 0;` in `SDL_sysjoystick.c`). Recommended paddle settings in **Options → Advanced Settings → Input → Devices & Ports**: **Sensitivity `146%`** and **Dejitter `2 / 2`** for original Atari paddles (or **`0 / 0`** for the Hyperkin Ranger).
+SD card image, and three real emulation bugs fixed.
 
 **Update (19 december 2026): emulated AtariVox / SpeakJet voice is included, with automatic recognition and an Auto / Enabled / Disabled switch in the Commands menu — see the [v7.0-AtariVox-Auto release](https://github.com/lroby74/r77-firmware-ng/releases/tag/v7.0-AtariVox-Auto).**
 
@@ -13,8 +17,7 @@ compiled for some time: one of its own source files no longer matched the class
 it implements, so the 7.0 tree does not build for this console until that is
 corrected. The one-line fix is in this fork and is described below.
 
-This is a fork of [lroby74](https://github.com/lroby74)'s [`r77-firmware-ng`](https://github.com/lroby74/r77-firmware-ng) fork (which itself is a fork of [DirtyHairy's `r77-firmware-ng`](https://github.com/DirtyHairy/r77-firmware-ng), originally based on Stella 6.6), adding the v7.0.1 fix for the RetroN 77 native DB9 paddle bug. Everything listed under
-[What is different](#what-is-different) is new or changed relative to DirtyHairy's 6.6 firmware.
+Everything listed under [What is different](#what-is-different) is new or changed relative to DirtyHairy's 6.6 firmware.
 
 > **This fork is not affiliated with the Stella project and is not intended to be
 > merged upstream.** Please do not report problems with this image to the Stella
