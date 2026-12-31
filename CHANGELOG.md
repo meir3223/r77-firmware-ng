@@ -1,5 +1,10 @@
 # Changelog
 
+## 7.0.1
+
+ * Fix RetroN 77 native DB9 paddle midpoint stop & jump regression introduced in 6.6.0 (`lib/sdl2/paddle-deadzone-fix.patch`: set `absinfo.flat = 0;` in `SDL_sysjoystick.c` instead of `absinfo.minimum + (absinfo.maximum - absinfo.minimum) / 100`, which produced a negative `-32113` flat value on R77's signed `-32768..32767` axes). Confirmed working on both original Atari 2600 paddles and Hyperkin Ranger.
+ * Recommended paddle tuning (Options → Advanced Settings → Input → Devices & Ports): Sensitivity `146%`, Dejitter `2 / 2` for original paddles (or `0 / 0` for Hyperkin Ranger).
+
 # 6.6.0
 
  * Keep multiple dump files when dumping to SD.

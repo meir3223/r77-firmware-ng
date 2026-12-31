@@ -3,7 +3,9 @@
 A firmware image for the Hyperkin RetroN 77 built around **Stella 7.0**, with a
 set of console-side additions that are not available anywhere else: a live
 overclock/underclock menu, an on-screen SoC temperature readout, a self-expanding
-SD card image, and three real emulation bugs fixed. **Update (19 december 2026): emulated AtariVox / SpeakJet voice is included, with automatic recognition and an Auto / Enabled / Disabled switch in the Commands menu — see the [v7.0-AtariVox-Auto release](https://github.com/lroby74/r77-firmware-ng/releases/tag/v7.0-AtariVox-Auto).**
+SD card image, and three real emulation bugs fixed. **Update (v7.0.1): fixed the RetroN 77 native paddle midpoint stop / jump bug introduced in 6.6.0.** Both original Atari 2600 paddles and the Hyperkin Ranger now track smoothly across the full screen without stalling near the middle and jumping to the right edge (`lib/sdl2/paddle-deadzone-fix.patch`, setting `absinfo.flat = 0;` in `SDL_sysjoystick.c`). Recommended paddle settings in **Options → Advanced Settings → Input → Devices & Ports**: **Sensitivity `146%`** and **Dejitter `2 / 2`** for original Atari paddles (or **`0 / 0`** for the Hyperkin Ranger).
+
+**Update (19 december 2026): emulated AtariVox / SpeakJet voice is included, with automatic recognition and an Auto / Enabled / Disabled switch in the Commands menu — see the [v7.0-AtariVox-Auto release](https://github.com/lroby74/r77-firmware-ng/releases/tag/v7.0-AtariVox-Auto).**
 
 As far as we can tell this is the **first build of Stella 7.0 that runs on a
 RetroN 77**. Stella ships a RetroN 77 target, but it had evidently not been
