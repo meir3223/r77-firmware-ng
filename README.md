@@ -13,9 +13,8 @@ compiled for some time: one of its own source files no longer matched the class
 it implements, so the 7.0 tree does not build for this console until that is
 corrected. The one-line fix is in this fork and is described below.
 
-This is a fork of [DirtyHairy's `r77-firmware-ng`](https://github.com/DirtyHairy/r77-firmware-ng),
-which was based on Stella 6.6. Everything listed under
-[What is different](#what-is-different) is new or changed relative to that firmware.
+This is a fork of [lroby74](https://github.com/lroby74)'s [`r77-firmware-ng`](https://github.com/lroby74/r77-firmware-ng) fork (which itself is a fork of [DirtyHairy's `r77-firmware-ng`](https://github.com/DirtyHairy/r77-firmware-ng), originally based on Stella 6.6), adding the v7.0.1 fix for the RetroN 77 native DB9 paddle bug. Everything listed under
+[What is different](#what-is-different) is new or changed relative to DirtyHairy's 6.6 firmware.
 
 > **This fork is not affiliated with the Stella project and is not intended to be
 > merged upstream.** Please do not report problems with this image to the Stella
@@ -545,6 +544,7 @@ files.
 
 * **Stella** — the [Stella team](https://stella-emu.github.io/). This firmware
   merely packages it.
+* **RetroN 77 HD 7.0 (`r77-firmware-ng` fork)** — [lroby74](https://github.com/lroby74) ([`lroby74/r77-firmware-ng`](https://github.com/lroby74/r77-firmware-ng)), for the Stella 7.0 port, AtariVox / SpeakJet Auto support, OC settings menu, temperature readout, self-expanding image, and emulation fixes this fork builds upon.
 * **`r77-firmware-ng`** — [DirtyHairy](https://github.com/DirtyHairy/r77-firmware-ng),
   the Stella 6 firmware this fork is built on.
 * **Remowilliams**, for the original AtariAge community build.
